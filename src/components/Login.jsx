@@ -34,7 +34,9 @@ export default function Login() {
       >
         {/* Logo */}
         <div className="flex justify-center mb-5">
-          <div
+          <button
+            onClick={() => navigate("/")}
+            aria-label="Back to LinkHub"
             className="w-11 h-11 rounded-[10px] flex items-center justify-center border"
             style={{
               background: 'var(--surface-2)',
@@ -46,7 +48,7 @@ export default function Login() {
               <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" />
               <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" />
             </svg>
-          </div>
+          </button>
         </div>
 
         <h1 className="text-[22px] font-display mb-2" style={{ color: "var(--text-primary)" }}>
@@ -74,6 +76,14 @@ export default function Login() {
         <p className="mt-6 text-[12px]" style={{ color: 'var(--text-tertiary)' }}>
           By continuing you agree to the terms of service
         </p>
+
+        <button
+          onClick={() => navigate("/")}
+          className="mt-5 text-[13px] bg-transparent border-none p-0 hover:underline"
+          style={{ color: 'var(--text-secondary)' }}
+        >
+          Back to LinkHub
+        </button>
       </div>
     </div>
   );
