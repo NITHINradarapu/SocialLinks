@@ -157,6 +157,10 @@ export default function AddLink({ onAdd, links = [] }) {
               />
             </div>
 
+            <p className="text-[13px] leading-relaxed" style={{ color: 'var(--text-tertiary)' }}>
+              Anything you add here appears on your public page.
+            </p>
+
             {/* Buttons */}
             <div className="flex gap-2 pt-2">
               <button
