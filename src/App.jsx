@@ -22,7 +22,7 @@ const About = lazy(() => import("./components/About"));
 function PageSpinner() {
   return (
     <div className="min-h-[50vh] flex items-center justify-center">
-      <div className="w-8 h-8 border-4 border-[var(--accent)] border-t-transparent rounded-full animate-spin"></div>
+      <div className="w-5 h-5 border-2 border-[var(--text-tertiary)] border-t-transparent rounded-full animate-spin"></div>
     </div>
   );
 }
@@ -77,7 +77,7 @@ export default function App() {
   if (loading || (!isPublicProfile && user && loadingLinks) || (!isPublicProfile && user && loadingProfile)) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="w-6 h-6 border-2 border-[var(--text-primary)] border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-5 h-5 border-2 border-[var(--text-tertiary)] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -85,14 +85,14 @@ export default function App() {
   if (!isPublicProfile && user && (linksError || profileError)) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center animate-fade-in">
-        <div className="max-w-md w-full p-6 rounded-2xl border card-quiet" style={{ background: 'var(--surface-1)', borderColor: 'var(--border)' }}>
-          <h2 className="text-base font-medium mb-1.5 font-display" style={{ color: 'var(--text-primary)' }}>Failed to load dashboard data</h2>
-          <p className="text-[13px] mb-5 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            There was a connection or server error while retrieving your profile details and link list.
+        <div className="max-w-md w-full p-6 rounded-[18px] border card-quiet" style={{ background: 'var(--surface-1)', borderColor: 'var(--border)' }}>
+          <h2 className="text-[17px] font-display mb-2" style={{ color: 'var(--text-primary)' }}>Could not load your directory</h2>
+          <p className="text-[14px] mb-5 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            The connection to the server failed while fetching your profile and links.
           </p>
           <button
             onClick={() => window.location.reload()}
-            className="btn-primary w-full py-2 text-[13px]"
+            className="btn-primary w-full h-10 text-[14px]"
           >
             Reload page
           </button>
@@ -111,7 +111,7 @@ export default function App() {
             color: 'var(--text-primary)',
             border: '1px solid var(--border)',
             fontSize: '13px',
-            borderRadius: '12px'
+            borderRadius: '10px'
           },
           success: {
             iconTheme: {
@@ -170,7 +170,7 @@ export default function App() {
 
       {!hideLayout && (
         <footer
-          className="text-center pt-5 pb-20 sm:pb-24 text-[11px] font-mono-meta"
+          className="text-center pt-5 pb-20 sm:pb-24 text-[12px] font-mono-meta"
           style={{ color: "var(--text-tertiary)" }}
         >
           LinkHub · Personal directory

@@ -147,7 +147,7 @@ export default function ProfileHeader({ profile, onUpdate }) {
   if (editing) {
     return (
       <div
-        className="mb-6 p-5 sm:p-6 rounded-2xl animate-fade-in card-quiet"
+        className="mb-6 p-5 sm:p-6 rounded-[18px] animate-fade-in card-quiet"
         style={{
           background: 'var(--surface-1)',
           borderColor: 'var(--border)',
@@ -155,7 +155,7 @@ export default function ProfileHeader({ profile, onUpdate }) {
       >
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <label className="text-[11px] font-medium uppercase tracking-wider" style={{ color: 'var(--text-tertiary)' }}>Avatar</label>
+            <label className="text-[12px] font-medium" style={{ color: 'var(--text-tertiary)' }}>Avatar</label>
             <div className="flex flex-wrap gap-2">
               {PREDEFINED_AVATARS.map((av) => (
                 <button
@@ -178,7 +178,7 @@ export default function ProfileHeader({ profile, onUpdate }) {
           </div>
 
           <div>
-            <label className="text-[11px] font-medium mb-1.5 block uppercase tracking-wider" style={{ color: 'var(--text-tertiary)' }}>Display name</label>
+            <label className="text-[12px] font-medium mb-1.5 block" style={{ color: 'var(--text-tertiary)' }}>Display name</label>
             <input
               ref={nameInputRef}
               type="text"
@@ -192,7 +192,7 @@ export default function ProfileHeader({ profile, onUpdate }) {
           </div>
 
           <div>
-            <label className="text-[11px] font-medium mb-1.5 block uppercase tracking-wider" style={{ color: 'var(--text-tertiary)' }}>Bio</label>
+            <label className="text-[12px] font-medium mb-1.5 block" style={{ color: 'var(--text-tertiary)' }}>Bio</label>
             <input
               type="text"
               value={editBio}
@@ -205,9 +205,9 @@ export default function ProfileHeader({ profile, onUpdate }) {
           </div>
 
           <div>
-            <label className="text-[11px] font-medium mb-1.5 flex items-center justify-between uppercase tracking-wider" style={{ color: 'var(--text-tertiary)' }}>
-              <span>Username slug</span>
-              {usernameStatus === 'loading' && <span className="font-mono-meta text-[10px] normal-case">Checking...</span>}
+            <label className="text-[12px] font-medium mb-1.5 flex items-center justify-between" style={{ color: 'var(--text-tertiary)' }}>
+              <span>Username</span>
+              {usernameStatus === 'loading' && <span className="font-mono-meta text-[12px]">Checking</span>}
             </label>
             <div className="relative">
               <input
@@ -236,7 +236,7 @@ export default function ProfileHeader({ profile, onUpdate }) {
               </div>
             </div>
             {usernameStatus !== 'idle' && usernameStatus !== 'loading' && (
-              <p className={`text-[11px] mt-1 font-medium ${
+              <p className={`text-[12px] mt-1.5 font-medium ${
                 usernameStatus === 'available' ? 'text-[var(--success)]' : 'text-[var(--danger)]'
               }`}>
                 {usernameStatus === 'available' && 'Username is available'}
@@ -245,8 +245,8 @@ export default function ProfileHeader({ profile, onUpdate }) {
                 {usernameStatus === 'error' && 'Error validating username'}
               </p>
             )}
-            <p className="text-[11px] mt-1 text-[var(--text-tertiary)] font-mono-meta">
-              Public URL: {window.location.origin}/{editUsername || 'username'}
+            <p className="text-[12px] mt-1.5 text-[var(--text-tertiary)] font-mono-meta">
+              {window.location.host}/{editUsername || 'username'}
             </p>
           </div>
 
@@ -278,7 +278,7 @@ export default function ProfileHeader({ profile, onUpdate }) {
 
   return (
     <div
-      className="mb-6 p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row items-center gap-4.5 animate-fade-in card-quiet"
+      className="mb-6 p-5 sm:p-6 rounded-[18px] flex flex-col sm:flex-row items-center gap-4 animate-fade-in card-quiet"
       style={{
         background: 'var(--surface-1)',
         borderColor: 'var(--border)',
@@ -298,16 +298,16 @@ export default function ProfileHeader({ profile, onUpdate }) {
       </div>
       
       <div className="flex-1 text-center sm:text-left min-w-0">
-        <h2 className="text-lg font-medium truncate font-display" style={{ color: 'var(--text-primary)' }}>
+        <h2 className="text-[20px] font-display truncate" style={{ color: 'var(--text-primary)' }}>
           {profile.name}
         </h2>
-        <p className="text-[13px] mt-0.5" style={{ color: 'var(--text-secondary)' }}>
+        <p className="text-[14px] mt-1" style={{ color: 'var(--text-secondary)' }}>
           {profile.bio}
         </p>
         
         {/* Public Link Preview */}
-        <div className="mt-2 flex items-center justify-center sm:justify-start gap-1.5 font-mono-meta text-[11px]">
-          <span style={{ color: 'var(--text-tertiary)' }}>Public URL:</span>
+        <div className="mt-2.5 flex items-center justify-center sm:justify-start gap-1.5 font-mono-meta text-[12px]">
+          <span style={{ color: 'var(--text-tertiary)' }}>Public address</span>
           <a 
             href={profile.username ? `/${profile.username}` : `/p/${user?.uid}`}
             target="_blank"
@@ -323,7 +323,7 @@ export default function ProfileHeader({ profile, onUpdate }) {
       <div className="flex items-center gap-2 shrink-0">
         <button
           onClick={handleEditStart}
-          className="btn-ghost flex items-center gap-1.5 px-3 py-1.5 text-[12.5px]"
+          className="btn-ghost flex items-center gap-1.5 h-9 px-3.5 text-[13px]"
         >
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
             <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -333,7 +333,7 @@ export default function ProfileHeader({ profile, onUpdate }) {
         
         <button
           onClick={handleShare}
-          className="btn-accent-ghost flex items-center gap-1.5 px-3 py-1.5 text-[12.5px]"
+          className="btn-accent-ghost flex items-center gap-1.5 h-9 px-3.5 text-[13px]"
         >
           {copied ? (
             <>

@@ -26,7 +26,7 @@ export default function Login() {
     <div className="min-h-screen flex items-center justify-center p-4">
       {/* Card */}
       <div
-        className="w-full max-w-sm rounded-2xl p-7 text-center animate-fade-in card-quiet"
+        className="w-full max-w-sm rounded-[18px] p-7 text-center animate-fade-in card-quiet"
         style={{
           background: "var(--surface-1)",
           borderColor: "var(--border)",
@@ -35,7 +35,7 @@ export default function Login() {
         {/* Logo */}
         <div className="flex justify-center mb-5">
           <div
-            className="w-11 h-11 rounded-xl flex items-center justify-center border"
+            className="w-11 h-11 rounded-[10px] flex items-center justify-center border"
             style={{
               background: 'var(--surface-2)',
               borderColor: 'var(--border)',
@@ -49,17 +49,17 @@ export default function Login() {
           </div>
         </div>
 
-        <h1 className="text-xl font-medium tracking-tight mb-1.5 font-display" style={{ color: "var(--text-primary)" }}>
+        <h1 className="text-[22px] font-display mb-2" style={{ color: "var(--text-primary)" }}>
           Sign in to LinkHub
         </h1>
-        <p className="text-[13px] mb-6" style={{ color: "var(--text-secondary)" }}>
-          Manage your links and profile directory
+        <p className="text-[14px] mb-6" style={{ color: "var(--text-secondary)" }}>
+          Your directory and your public address
         </p>
 
         <button
           id="login-google"
           onClick={handleLogin}
-          className="btn-ghost w-full flex items-center justify-center gap-2.5 px-4 py-2.5 text-[13px]"
+          className="btn-ghost w-full flex items-center justify-center gap-2.5 h-11 px-4 text-[14px]"
         >
           <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
             <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
@@ -71,8 +71,8 @@ export default function Login() {
           <span>Continue with Google</span>
         </button>
 
-        <p className="mt-6 text-[11px]" style={{ color: 'var(--text-tertiary)' }}>
-          By continuing, you agree to our terms of service
+        <p className="mt-6 text-[12px]" style={{ color: 'var(--text-tertiary)' }}>
+          By continuing you agree to the terms of service
         </p>
       </div>
     </div>

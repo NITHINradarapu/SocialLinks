@@ -122,7 +122,7 @@ export default function LinkCard({ link, onDelete, onEdit, index, dragIndex, ove
         className="w-full animate-fade-in"
       >
         <div
-          className="rounded-xl border p-4"
+          className="rounded-[14px] border p-4"
           style={{
             background: 'var(--surface-1)',
             borderColor: 'var(--accent)',
@@ -130,17 +130,17 @@ export default function LinkCard({ link, onDelete, onEdit, index, dragIndex, ove
           }}
         >
           <div className="flex items-center justify-between pb-3 mb-3 border-b" style={{ borderColor: 'var(--border)' }}>
-            <span className="text-[12px] font-medium" style={{ color: 'var(--text-primary)' }}>
+            <span className="text-[14px] font-medium" style={{ color: 'var(--text-primary)' }}>
               Edit link
             </span>
-            <span className="text-[10px] font-mono-meta hidden sm:inline" style={{ color: 'var(--text-tertiary)' }}>
+            <span className="text-[12px] font-mono-meta hidden sm:inline" style={{ color: 'var(--text-tertiary)' }}>
               Enter to save · Esc to cancel
             </span>
           </div>
 
           <div className="flex flex-col gap-3">
             <div>
-              <label className="block text-[11px] font-medium mb-1 uppercase tracking-wider" style={{ color: 'var(--text-tertiary)' }}>
+              <label className="block text-[12px] font-medium mb-1.5" style={{ color: 'var(--text-tertiary)' }}>
                 Platform
               </label>
               <input
@@ -155,7 +155,7 @@ export default function LinkCard({ link, onDelete, onEdit, index, dragIndex, ove
               />
             </div>
             <div>
-              <label className="block text-[11px] font-medium mb-1 uppercase tracking-wider" style={{ color: 'var(--text-tertiary)' }}>
+              <label className="block text-[12px] font-medium mb-1.5" style={{ color: 'var(--text-tertiary)' }}>
                 Category
               </label>
               <input
@@ -172,7 +172,7 @@ export default function LinkCard({ link, onDelete, onEdit, index, dragIndex, ove
               </datalist>
             </div>
             <div>
-              <label className="block text-[11px] font-medium mb-1 uppercase tracking-wider" style={{ color: 'var(--text-tertiary)' }}>
+              <label className="block text-[12px] font-medium mb-1.5" style={{ color: 'var(--text-tertiary)' }}>
                 URL
               </label>
               <input
@@ -226,7 +226,7 @@ export default function LinkCard({ link, onDelete, onEdit, index, dragIndex, ove
       onDragEnd={dragHandlers?.onDragEnd}
     >
       <div
-        className="relative flex items-center gap-3 p-3 rounded-xl border transition-colors card-quiet"
+        className="relative flex items-center gap-3 p-3 rounded-[14px] border transition-colors card-quiet"
         style={{
           background: 'var(--surface-1)',
           borderColor: 'var(--border)',
@@ -253,7 +253,7 @@ export default function LinkCard({ link, onDelete, onEdit, index, dragIndex, ove
 
         {/* Icon */}
         <div
-          className="shrink-0 w-9 h-9 rounded-lg flex items-center justify-center border"
+          className="shrink-0 w-9 h-9 rounded-[8px] flex items-center justify-center border"
           style={{ 
             background: 'var(--surface-2)', 
             borderColor: 'var(--border)',
@@ -274,14 +274,14 @@ export default function LinkCard({ link, onDelete, onEdit, index, dragIndex, ove
 
         {/* Info */}
         <div className="flex-1 min-w-0">
-          <p className="text-[13px] font-medium leading-snug" style={{ color: 'var(--text-primary)' }}>
+          <p className="text-[14px] font-medium leading-snug" style={{ color: 'var(--text-primary)' }}>
             {link.platform}
           </p>
           <a
             href={getSafeUrl(link.url)}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[11.5px] leading-snug font-mono-meta block truncate hover:underline"
+            className="text-[12px] leading-snug font-mono-meta block truncate hover:underline mt-0.5"
             style={{ color: 'var(--text-tertiary)' }}
             title={link.url}
           >
@@ -296,14 +296,14 @@ export default function LinkCard({ link, onDelete, onEdit, index, dragIndex, ove
               <button
                 id={`confirm-delete-${link.id}`}
                 onClick={handleDelete}
-                className="px-2 py-1 rounded-md text-[11px] font-medium bg-[var(--danger)] text-white hover:opacity-90"
+                className="h-8 px-3 rounded-[8px] text-[13px] font-medium bg-[var(--danger)] text-white hover:opacity-90 transition-opacity"
               >
                 Delete
               </button>
               <button
                 id={`cancel-delete-${link.id}`}
                 onClick={() => setConfirmDelete(false)}
-                className="px-2 py-1 rounded-md text-[11px] font-medium border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-2)]"
+                className="h-8 px-3 rounded-[8px] text-[13px] font-medium border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-2)] transition-colors"
               >
                 Cancel
               </button>
@@ -313,7 +313,7 @@ export default function LinkCard({ link, onDelete, onEdit, index, dragIndex, ove
               <button
                 id={`copy-${link.id}`}
                 onClick={handleCopy}
-                className="btn-ghost flex items-center gap-1 px-2.5 py-1 text-[11.5px]"
+                className="btn-ghost flex items-center gap-1.5 h-8 px-3 text-[13px]"
                 title="Copy link to clipboard"
               >
                 {copied ? (

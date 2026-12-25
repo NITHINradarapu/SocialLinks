@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { ACCENTS } from '../hooks/useTheme';
+import { ACCENTS, resolveAccent } from '../hooks/useTheme';
 
 export default function ThemeSwitcher({ mode, setMode, accentKey, setAccentKey }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -21,7 +21,7 @@ export default function ThemeSwitcher({ mode, setMode, accentKey, setAccentKey }
       {/* Menu Panel */}
       {isOpen && (
         <div 
-          className="absolute bottom-14 right-0 w-64 p-4 rounded-xl animate-fade-in shadow-lg"
+          className="absolute bottom-14 right-0 w-64 p-4 rounded-[14px] animate-slide-up shadow-lg"
           style={{ 
             background: 'var(--surface-1)', 
             border: '1px solid var(--border)',
@@ -29,7 +29,7 @@ export default function ThemeSwitcher({ mode, setMode, accentKey, setAccentKey }
         >
           {/* Mode Toggle */}
           <div className="mb-4">
-            <p className="text-[11px] font-medium uppercase tracking-wider mb-2" style={{ color: 'var(--text-tertiary)' }}>
+            <p className="text-[12px] font-medium mb-2" style={{ color: 'var(--text-tertiary)' }}>
               Appearance
             </p>
             <div className="flex p-0.5 rounded-lg" style={{ background: 'var(--surface-2)', border: '1px solid var(--border)' }}>
@@ -66,7 +66,7 @@ export default function ThemeSwitcher({ mode, setMode, accentKey, setAccentKey }
 
           {/* Accent Color Picker */}
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-wider mb-2" style={{ color: 'var(--text-tertiary)' }}>
+            <p className="text-[12px] font-medium mb-2" style={{ color: 'var(--text-tertiary)' }}>
               Accent
             </p>
             <div className="grid grid-cols-5 gap-1.5">
@@ -85,11 +85,11 @@ export default function ThemeSwitcher({ mode, setMode, accentKey, setAccentKey }
                   >
                     <div 
                       className="w-4 h-4 rounded-full" 
-                      style={{ backgroundColor: accent.color }}
+                      style={{ backgroundColor: resolveAccent(key, mode).color }}
                     />
                   </div>
                   <span
-                    className="text-[10px] font-normal"
+                    className="text-[12px] font-normal"
                     style={{ color: accentKey === key ? 'var(--text-primary)' : 'var(--text-tertiary)' }}
                   >
                     {accent.name}

@@ -31,20 +31,21 @@ export default function LinkList({ links, onDelete, onEdit, onReorder }) {
   if (links.length === 0) {
     return (
       <div className="w-full animate-fade-in">
-        <div className="flex items-baseline justify-between mb-4">
-          <h1 className="text-xl font-medium font-display" style={{ color: 'var(--text-primary)' }}>Your links</h1>
-          <span className="text-[12px] font-mono-meta" style={{ color: 'var(--text-tertiary)' }}>0 links</span>
+        <div className="tab-rule mb-5">
+          <h1 className="tab-rule__label">Your links</h1>
+          <span className="tab-rule__line" />
+          <span className="tab-rule__count">0</span>
         </div>
 
         <div
-          className="text-center py-14 px-6 rounded-2xl border"
+          className="text-center py-14 px-6 rounded-[18px] border"
           style={{
             background: 'var(--surface-1)',
             borderColor: 'var(--border)',
           }}
         >
           <div
-            className="w-12 h-12 mx-auto mb-3.5 rounded-xl flex items-center justify-center border"
+            className="w-12 h-12 mx-auto mb-4 rounded-[10px] flex items-center justify-center border"
             style={{
               background: 'var(--surface-2)',
               borderColor: 'var(--border)',
@@ -55,8 +56,8 @@ export default function LinkList({ links, onDelete, onEdit, onReorder }) {
               <path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
             </svg>
           </div>
-          <p className="text-[14px] font-medium mb-1 font-display" style={{ color: 'var(--text-primary)' }}>No links saved yet</p>
-          <p className="text-[12px] mb-5" style={{ color: 'var(--text-secondary)' }}>Add your first profile link to start your directory.</p>
+          <p className="text-[15px] font-medium mb-1.5" style={{ color: 'var(--text-primary)' }}>Nothing filed yet</p>
+          <p className="text-[14px] mb-5" style={{ color: 'var(--text-secondary)' }}>Add your first link and it will show up here.</p>
           <button
             id="empty-add-link"
             onClick={() => navigate('/add')}
@@ -76,11 +77,10 @@ export default function LinkList({ links, onDelete, onEdit, onReorder }) {
   return (
     <div className="w-full animate-fade-in">
       {/* Header */}
-      <div className="mb-4 flex items-baseline justify-between">
-        <h1 className="text-xl font-medium font-display" style={{ color: 'var(--text-primary)' }}>Your links</h1>
-        <span className="text-[12px] font-mono-meta" style={{ color: 'var(--text-tertiary)' }}>
-          {links.length} {links.length === 1 ? 'link' : 'links'}
-        </span>
+      <div className="tab-rule mb-5">
+        <h1 className="tab-rule__label">Your links</h1>
+        <span className="tab-rule__line" />
+        <span className="tab-rule__count">{links.length}</span>
       </div>
 
       {/* Search */}
@@ -97,7 +97,7 @@ export default function LinkList({ links, onDelete, onEdit, onReorder }) {
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search links..."
+          placeholder="Search"
           className="w-full text-[13px]"
           style={{ paddingLeft: '36px' }}
         />
@@ -122,7 +122,7 @@ export default function LinkList({ links, onDelete, onEdit, onReorder }) {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className="whitespace-nowrap px-3 py-1 rounded-lg text-[12px] font-medium transition-colors border"
+              className="whitespace-nowrap h-8 px-3 rounded-[8px] text-[13px] font-medium transition-colors border"
               style={{
                 backgroundColor: isSelected ? 'var(--surface-2)' : 'transparent',
                 color: isSelected ? 'var(--text-primary)' : 'var(--text-tertiary)',
@@ -137,9 +137,9 @@ export default function LinkList({ links, onDelete, onEdit, onReorder }) {
 
       {/* Results */}
       {filtered.length === 0 ? (
-        <div className="text-center py-10 rounded-xl border border-dashed" style={{ background: 'var(--surface-1)', borderColor: 'var(--border)' }}>
-          <p className="text-[13px] font-medium" style={{ color: 'var(--text-secondary)' }}>
-            No links match your search
+        <div className="text-center py-10 rounded-[14px] border border-dashed" style={{ background: 'var(--surface-1)', borderColor: 'var(--border)' }}>
+          <p className="text-[14px]" style={{ color: 'var(--text-secondary)' }}>
+            Nothing matches that
           </p>
         </div>
       ) : (
