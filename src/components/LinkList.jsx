@@ -151,9 +151,11 @@ export default function LinkList({ links, onDelete, onEdit, onReorder }) {
               onDelete={onDelete} 
               onEdit={onEdit} 
               index={i}
+              total={filtered.length}
               dragIndex={dragIndex}
               overIndex={overIndex}
               dragHandlers={isFiltering ? null : dragHandlers}
+              onMove={isFiltering ? null : onReorder}
               uniqueCategories={uniqueCategories.filter(c => c !== 'All')}
             />
           ))}

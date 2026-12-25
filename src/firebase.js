@@ -1,12 +1,6 @@
-// Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
 
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
@@ -16,7 +10,30 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
+export const app = initializeApp(firebaseConfig);
+
+// Auth is needed immediately on every page: the router cannot decide between
+// the landing page and the dashboard until the auth state is known.
 export const auth = getAuth(app);
-export const db = getFirestore(app);
+
+/**
+ * Firestore, loaded on first use.
+ *
+ * Nothing reads the database until someone is signed in, but a static import
+ * here put the whole Firestore SDK on the critical path for anonymous visitors
+ * to the landing page. Importing it lazily keeps it out of the entry chunk.
+ * The promise is memoised, so the module is fetched and the instance created
+ * exactly once however many calls race for it.
+ */
+let dbPromise = null;
+export function getDb() {
+  if (!dbPromise) {
+    dbPromise = import("firebase/firestore").then(({ getFirestore }) => getFirestore(app));
+  }
+  return dbPromise;
+}
+
+/** The Firestore module itself, for callers that need its helpers. */
+export function getFirestoreApi() {
+  return import("firebase/firestore");
+}

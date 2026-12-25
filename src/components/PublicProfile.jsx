@@ -97,7 +97,7 @@ export default function PublicProfile() {
 
   useEffect(() => {
     if (!profile) return;
-    const defaultTitle = "LinkHub — Directory";
+    const defaultTitle = "LinkHub — one address for all your links";
     document.title = `${profile.name} (@${username || 'profile'}) | LinkHub`;
     return () => {
       document.title = defaultTitle;

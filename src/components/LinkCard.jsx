@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { getPlatformIcon, getPlatformColor, isKnownPlatform, CATEGORIES, getPlatformCategory, getSafeUrl, isValidHttpUrl } from '../utils/platformIcons';
 import { toast } from 'react-hot-toast';
 
-export default function LinkCard({ link, onDelete, onEdit, index, dragIndex, overIndex, dragHandlers, uniqueCategories = [] }) {
+export default function LinkCard({ link, onDelete, onEdit, index, total = 0, dragIndex, overIndex, dragHandlers, onMove = null, uniqueCategories = [] }) {
   const [copied, setCopied] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [editing, setEditing] = useState(false);
@@ -98,6 +98,23 @@ export default function LinkCard({ link, onDelete, onEdit, index, dragIndex, ove
   };
 
   const shortUrl = link.url.length > 44 ? link.url.slice(0, 44) + '…' : link.url;
+
+  // Dragging is pointer-only, so the handle doubles as a keyboard control.
+  // The row keeps its React key through a move, so the browser keeps focus on
+  // this same button and the arrows can be held down to walk an item up a list.
+  const handleMoveKeys = (e) => {
+    if (!onMove) return;
+    let target;
+    if (e.key === 'ArrowUp') target = index - 1;
+    else if (e.key === 'ArrowDown') target = index + 1;
+    else if (e.key === 'Home') target = 0;
+    else if (e.key === 'End') target = total - 1;
+    else return;
+
+    e.preventDefault();
+    if (target === index || target < 0 || target > total - 1) return;
+    onMove(index, target);
+  };
 
   // ── Drag state classes ──
   const isDragging = dragIndex === index;
@@ -235,10 +252,13 @@ export default function LinkCard({ link, onDelete, onEdit, index, dragIndex, ove
       >
         {/* Drag Handle */}
         {dragHandlers && (
-          <div 
-            className="shrink-0 cursor-grab active:cursor-grabbing opacity-30 hover:opacity-100 transition-opacity p-0.5" 
+          <button
+            type="button"
+            onKeyDown={handleMoveKeys}
+            className="shrink-0 cursor-grab active:cursor-grabbing opacity-40 hover:opacity-100 focus-visible:opacity-100 transition-opacity p-1 bg-transparent border-none"
             style={{ color: 'var(--text-tertiary)' }}
-            title="Drag to reorder"
+            title="Drag, or press the arrow keys, to reorder"
+            aria-label={`Reorder ${link.platform}, position ${index + 1} of ${total}. Press the up or down arrow key to move it.`}
           >
             <svg width="10" height="16" viewBox="0 0 10 16" fill="currentColor">
               <circle cx="3" cy="3" r="1.2" />
@@ -248,7 +268,7 @@ export default function LinkCard({ link, onDelete, onEdit, index, dragIndex, ove
               <circle cx="3" cy="13" r="1.2" />
               <circle cx="7" cy="13" r="1.2" />
             </svg>
-          </div>
+          </button>
         )}
 
         {/* Icon */}

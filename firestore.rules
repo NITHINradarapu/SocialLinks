@@ -13,6 +13,19 @@ service cloud.firestore {
         || (data[field] is string && data[field].size() <= maxLen);
     }
 
+    // Avatars are rendered in an <img> on a public page, so restrict them to
+    // https. Without this any string could be stored by calling the API
+    // directly, handing a third party a request from every profile view.
+    function optionalHttpsUrl(data, field, maxLen) {
+      return !(field in data)
+        || data[field] == null
+        || (
+          data[field] is string
+          && data[field].size() <= maxLen
+          && data[field].matches('^https://.*')
+        );
+    }
+
     // The profile's username (if any) must be backed by a /usernames mapping
     // owned by this user. getAfter() is required because the mapping and the
     // profile are written together in a single batch.
@@ -30,7 +43,7 @@ service cloud.firestore {
       return profile is map
         && optionalString(profile, 'name', 100)
         && optionalString(profile, 'bio', 1000)
-        && optionalString(profile, 'avatar', 2048)
+        && optionalHttpsUrl(profile, 'avatar', 2048)
         && optionalString(profile, 'themeMode', 20)
         && optionalString(profile, 'themeAccent', 20);
     }
@@ -43,6 +56,10 @@ service cloud.firestore {
         && link.url.size() <= 2048
         // http(s) only — blocks javascript:, data:, etc.
         && link.url.matches('^[hH][tT][tT][pP][sS]?:.*')
+        // Required: the dashboard queries orderBy('order'), and Firestore omits
+        // documents that lack the field, so a link written without one would
+        // vanish from the list with no error anywhere.
+        && link.order is number
         && optionalString(link, 'category', 50);
     }
 
@@ -50,6 +67,12 @@ service cloud.firestore {
       return username.matches('^[a-z0-9_]{3,30}$')
         && !(username in ['login', 'add', 'p', 'admin', 'dashboard', 'settings',
                           'profile', 'api', 'help', 'static', 'assets', 'about']);
+    }
+
+    // True when the uid a username currently points at has no user document,
+    // i.e. the mapping has been orphaned and the name is free again.
+    function mappingIsOrphaned() {
+      return !exists(/databases/$(database)/documents/users/$(resource.data.uid));
     }
 
     // User Profile Document
@@ -60,6 +83,12 @@ service cloud.firestore {
       allow list: if false;
 
       allow create, update: if isOwner(userId)
+        // This whole document is world-readable (see `allow get` above), so it
+        // may hold nothing but `profile`. Any private field added here — an
+        // email address, a plan, notification settings — would be public with
+        // no further rule change, so adding one must fail loudly instead.
+        // Private data belongs in its own collection with its own rules.
+        && request.resource.data.keys().hasOnly(['profile'])
         && (
           !('profile' in request.resource.data)
           || (
@@ -71,7 +100,8 @@ service cloud.firestore {
 
       // Links Subcollection
       match /links/{linkId} {
-        // Anyone can read a user's links (needed for Public Profiles)
+        // Anyone can read a user's links: every link saved here appears on the
+        // owner's public page. There is no unlisted link.
         allow read: if true;
         allow create, update: if isOwner(userId) && validLink(request.resource.data);
         allow delete: if isOwner(userId);
@@ -85,16 +115,23 @@ service cloud.firestore {
       allow get: if true;
       allow list: if false;
 
-      // Only the owner of the UID can create, keep or delete the mapping
+      // Only the owner of the UID can create, keep or delete the mapping.
       allow create: if request.auth != null
         && validUsername(username)
         && request.resource.data.keys().hasOnly(['uid'])
         && request.resource.data.uid == request.auth.uid;
+
+      // An orphaned mapping may also be taken over. Deleting a user document
+      // does not cascade in Firestore, so without this a deleted account would
+      // hold its username forever and nobody could ever reclaim it.
       allow update: if request.auth != null
-        && resource.data.uid == request.auth.uid
+        && validUsername(username)
         && request.resource.data.keys().hasOnly(['uid'])
-        && request.resource.data.uid == request.auth.uid;
-      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+        && request.resource.data.uid == request.auth.uid
+        && (resource.data.uid == request.auth.uid || mappingIsOrphaned());
+
+      allow delete: if request.auth != null
+        && (resource.data.uid == request.auth.uid || mappingIsOrphaned());
     }
   }
 }

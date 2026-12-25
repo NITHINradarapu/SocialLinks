@@ -1,12 +1,9 @@
-import { collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy, writeBatch } from "firebase/firestore";
-import { db } from "../firebase";
-
-// Get a reference to the user's links subcollection
-const getLinksCollection = (uid) => collection(db, "users", uid, "links");
+import { getDb, getFirestoreApi } from "../firebase";
 
 export const getLinksFromFirestore = async (uid) => {
   try {
-    const q = query(getLinksCollection(uid), orderBy("order", "asc"));
+    const [db, { collection, getDocs, query, orderBy }] = await Promise.all([getDb(), getFirestoreApi()]);
+    const q = query(collection(db, "users", uid, "links"), orderBy("order", "asc"));
     const querySnapshot = await getDocs(q);
     return querySnapshot.docs.map(doc => ({
       id: doc.id,
@@ -20,7 +17,8 @@ export const getLinksFromFirestore = async (uid) => {
 
 export const addLinkToFirestore = async (uid, link) => {
   try {
-    const docRef = await addDoc(getLinksCollection(uid), link);
+    const [db, { collection, addDoc }] = await Promise.all([getDb(), getFirestoreApi()]);
+    const docRef = await addDoc(collection(db, "users", uid, "links"), link);
     return docRef.id;
   } catch (error) {
     console.error("Error adding link: ", error);
@@ -30,8 +28,8 @@ export const addLinkToFirestore = async (uid, link) => {
 
 export const updateLinkInFirestore = async (uid, linkId, updatedData) => {
   try {
-    const linkRef = doc(db, "users", uid, "links", linkId);
-    await updateDoc(linkRef, updatedData);
+    const [db, { doc, updateDoc }] = await Promise.all([getDb(), getFirestoreApi()]);
+    await updateDoc(doc(db, "users", uid, "links", linkId), updatedData);
   } catch (error) {
     console.error("Error updating link: ", error);
     throw error;
@@ -40,8 +38,8 @@ export const updateLinkInFirestore = async (uid, linkId, updatedData) => {
 
 export const deleteLinkFromFirestore = async (uid, linkId) => {
   try {
-    const linkRef = doc(db, "users", uid, "links", linkId);
-    await deleteDoc(linkRef);
+    const [db, { doc, deleteDoc }] = await Promise.all([getDb(), getFirestoreApi()]);
+    await deleteDoc(doc(db, "users", uid, "links", linkId));
   } catch (error) {
     console.error("Error deleting link: ", error);
     throw error;
@@ -50,10 +48,10 @@ export const deleteLinkFromFirestore = async (uid, linkId) => {
 
 export const updateLinksOrderInFirestore = async (uid, links) => {
   try {
+    const [db, { doc, writeBatch }] = await Promise.all([getDb(), getFirestoreApi()]);
     const batch = writeBatch(db);
     links.forEach((link, index) => {
-      const linkRef = doc(db, "users", uid, "links", link.id);
-      batch.update(linkRef, { order: index });
+      batch.update(doc(db, "users", uid, "links", link.id), { order: index });
     });
     await batch.commit();
   } catch (error) {

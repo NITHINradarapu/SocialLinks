@@ -4,6 +4,7 @@ import { ACCENTS, resolveAccent } from '../hooks/useTheme';
 export default function ThemeSwitcher({ mode, setMode, accentKey, setAccentKey }) {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef(null);
+  const toggleRef = useRef(null);
 
   // Close when clicking outside
   useEffect(() => {
@@ -12,15 +13,32 @@ export default function ThemeSwitcher({ mode, setMode, accentKey, setAccentKey }
         setIsOpen(false);
       }
     };
-    if (isOpen) document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    // Escape closes the menu and hands focus back to the button that opened
+    // it, so a keyboard user is not dropped at the top of the document.
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+
+    if (isOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener('keydown', handleKeyDown);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isOpen]);
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50" ref={menuRef}>
       {/* Menu Panel */}
       {isOpen && (
-        <div 
+        <div
+          role="dialog"
+          aria-label="Appearance settings"
           className="absolute bottom-14 right-0 w-64 p-4 rounded-[14px] animate-slide-up shadow-lg"
           style={{ 
             background: 'var(--surface-1)', 
@@ -103,7 +121,10 @@ export default function ThemeSwitcher({ mode, setMode, accentKey, setAccentKey }
 
       {/* Floating Toggle Button */}
       <button
+        ref={toggleRef}
         onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
+        aria-haspopup="true"
         className="w-10 h-10 rounded-full flex items-center justify-center border transition-colors shadow-sm"
         style={{ 
           background: 'var(--surface-1)', 
