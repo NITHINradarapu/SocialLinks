@@ -13,13 +13,11 @@ export default function Navbar({ linkCount }) {
     <nav
       className="sticky top-0 z-50 transition-colors"
       style={{
-        background: 'var(--nav-bg)',
+        background: 'var(--surface-0)',
         borderBottom: '1px solid var(--border)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
       }}
     >
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 h-13 flex items-center justify-between">
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
         {/* Logo */}
         <button
           id="nav-logo"
@@ -27,7 +25,7 @@ export default function Navbar({ linkCount }) {
           className="flex items-center gap-2.5 cursor-pointer bg-transparent border-none text-left"
         >
           <div
-            className="w-7 h-7 rounded-lg flex items-center justify-center border"
+            className="w-7 h-7 rounded-[6px] flex items-center justify-center border"
             style={{
               background: 'var(--surface-2)',
               borderColor: 'var(--border)',
@@ -39,7 +37,7 @@ export default function Navbar({ linkCount }) {
               <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" />
             </svg>
           </div>
-          <span className="text-[14px] font-medium tracking-tight font-display" style={{ color: 'var(--text-primary)' }}>
+          <span className="text-[16px] font-display" style={{ color: 'var(--text-primary)' }}>
             LinkHub
           </span>
         </button>
@@ -48,7 +46,7 @@ export default function Navbar({ linkCount }) {
         <div className="flex items-center gap-2">
           {linkCount > 0 && (
             <span
-              className="text-[11px] font-mono-meta px-2 py-0.5 rounded-md border"
+              className="text-[12px] font-mono-meta px-2 py-0.5 rounded-[6px] border"
               style={{
                 background: 'var(--surface-2)',
                 color: 'var(--text-secondary)',
@@ -63,7 +61,7 @@ export default function Navbar({ linkCount }) {
             <button
               id="nav-add-link"
               onClick={() => navigate('/add')}
-              className="btn-primary flex items-center gap-1.5 px-3 py-1.5 text-[12.5px]"
+              className="btn-primary flex items-center gap-1.5 h-9 px-3.5 text-[13px]"
             >
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
@@ -74,7 +72,7 @@ export default function Navbar({ linkCount }) {
             <button
               id="nav-back"
               onClick={() => navigate('/')}
-              className="btn-ghost flex items-center gap-1.5 px-3 py-1.5 text-[12.5px]"
+              className="btn-ghost flex items-center gap-1.5 h-9 px-3.5 text-[13px]"
             >
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />

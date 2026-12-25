@@ -1,317 +1,304 @@
 @import "tailwindcss";
 
-/* ── Design Tokens (Graphite Neutral Ramp from Unslop) ── */
-:root {
-  --surface-0: #111113;
-  --surface-1: #18181b;
-  --surface-2: #222226;
-  --surface-3: #2b2b30;
-  
-  --accent: #6366f1;
-  --accent-bright: #818cf8;
-  --accent-dim: #4f46e5;
-  --accent-glow: rgba(99, 102, 241, 0.12);
-  
-  --danger: #e5484d;
-  --danger-bg: rgba(229, 72, 77, 0.1);
-  --success: #4cc38a;
-  --success-bg: rgba(76, 195, 138, 0.1);
-  
-  --text-primary: #ededed;
-  --text-secondary: #a1a1a6;
-  --text-tertiary: #71717a;
-  
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.16);
-  --glass: #18181b;
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --nav-bg: rgba(17, 17, 19, 0.88);
+/* ═══════════════════════════════════════════════════════════
+   LinkHub — card catalogue
+   Character: exact, archival, unfussy
+   World: paper and ink, ruled cards, tab dividers
+   Unslop by Damir Sokolovsky (@heydamir), CC BY 4.0
+   ═══════════════════════════════════════════════════════════ */
 
-  /* Elevation shadows — quiet, non-colored */
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
-  --shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.55);
+@theme {
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+/* ── Tokens: dark (warm ramp) ── */
+:root {
+  --surface-0: #161513;
+  --surface-1: #1c1a18;
+  --surface-2: #262421;
+  --surface-3: #32302c;
+
+  --accent: #d98236;
+  --accent-bright: #e8a263;
+  --accent-dim: #b86b28;
+  --accent-glow: rgba(217, 130, 54, 0.10);
+
+  --danger: #e5484d;
+  --danger-bg: rgba(229, 72, 77, 0.10);
+  --success: #4cc38a;
+  --success-bg: rgba(76, 195, 138, 0.10);
+
+  --text-primary: #efe9de;
+  --text-secondary: #aaa398;
+  --text-tertiary: #8a847a;
+
+  --border: rgba(239, 233, 222, 0.08);
+  --border-subtle: rgba(239, 233, 222, 0.05);
+  --border-hover: rgba(239, 233, 222, 0.16);
+  --nav-bg: rgba(22, 21, 19, 0.88);
+
+  /* Depth on dark comes from surface steps, so shadows stay faint */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.30);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.34);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.46);
+  --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+
+  /* Radius: nested radius = outer − padding, never below 4 */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 18px;
+
+  /* Motion: one curve, a few durations */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-mid: 200ms;
+  --dur-slow: 320ms;
+}
+
+/* ── Tokens: light (warm paper) ── */
 [data-theme="light"] {
-  --surface-0: #fafafa;
-  --surface-1: #ffffff;
-  --surface-2: #f4f4f5;
-  --surface-3: #e4e4e7;
-  
-  --accent: #4f46e5;
-  --accent-bright: #6366f1;
-  --accent-dim: #4338ca;
-  --accent-glow: rgba(79, 70, 229, 0.08);
+  --surface-0: #f7f4ee;
+  --surface-1: #fdfbf7;
+  --surface-2: #efe9df;
+  --surface-3: #e4dccf;
+
+  --accent: #b45309;
+  --accent-bright: #c2650f;
+  --accent-dim: #92400e;
+  --accent-glow: rgba(180, 83, 9, 0.08);
 
   --danger: #dc2626;
   --danger-bg: rgba(220, 38, 38, 0.08);
   --success: #16a34a;
   --success-bg: rgba(22, 163, 74, 0.08);
 
-  --text-primary: #18181b;
-  --text-secondary: #52525b;
-  --text-tertiary: #71717a;
+  --text-primary: #1f1b16;
+  --text-secondary: #5e554a;
+  --text-tertiary: #7b7266;
 
-  --border: rgba(0, 0, 0, 0.08);
-  --border-hover: rgba(0, 0, 0, 0.16);
-  --glass: #ffffff;
-  --glass-border: rgba(0, 0, 0, 0.08);
-  --nav-bg: rgba(250, 250, 250, 0.9);
+  --border: rgba(31, 27, 22, 0.08);
+  --border-subtle: rgba(31, 27, 22, 0.05);
+  --border-hover: rgba(31, 27, 22, 0.16);
+  --nav-bg: rgba(247, 244, 238, 0.90);
 
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.09);
-  --shadow-xl: 0 16px 36px rgba(0, 0, 0, 0.1);
+  --shadow-xs: 0 1px 2px rgba(31, 27, 22, 0.05);
+  --shadow-sm: 0 2px 6px rgba(31, 27, 22, 0.06);
+  --shadow-md: 0 4px 14px rgba(31, 27, 22, 0.07);
+  --shadow-lg: 0 8px 24px rgba(31, 27, 22, 0.08);
+  --shadow-xl: 0 16px 36px rgba(31, 27, 22, 0.09);
+  --highlight-top: none;
 }
 
-/* ── Box Sizing ── */
-*, *::before, *::after {
-  box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
-/* ── Body ── */
 body {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   background: var(--surface-0);
   color: var(--text-primary);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color var(--dur-mid) var(--ease), color var(--dur-mid) var(--ease);
   overflow-x: hidden;
 }
 
-#root {
-  position: relative;
-  z-index: 1;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
+#root { position: relative; z-index: 1; min-height: 100vh; overflow-x: hidden; }
 
 /* ── Scrollbar ── */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb {
-  background: var(--surface-3);
-  border-radius: 99px;
-}
+::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
 
-/* ── Selection ── */
-::selection { background: var(--surface-3); color: var(--text-primary); }
+::selection { background: var(--accent-glow); color: var(--text-primary); }
 
 /* ── Focus ── */
-*:focus {
-  outline: none;
-}
+*:focus { outline: none; }
 *:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+  border-radius: var(--r-sm);
 }
 
-/* ── Buttons ── */
-button {
-  cursor: pointer;
-  font-family: inherit;
-}
+button { cursor: pointer; font-family: inherit; }
 
-/* ── Global Input (Strict 4px grid & Hairline border) ── */
+/* ── Inputs ── */
 input[type="text"],
 input[type="url"],
 input[type="search"] {
   width: 100%;
   background: var(--surface-1) !important;
   border: 1px solid var(--border) !important;
-  border-radius: 10px;
+  border-radius: var(--r-md);
   padding: 10px 14px;
-  font-size: 13.5px;
+  font-size: 14px;
   font-family: inherit;
   color: var(--text-primary);
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
 }
-
 input[type="text"]:hover,
 input[type="url"]:hover,
-input[type="search"]:hover {
-  border-color: var(--border-hover) !important;
-}
-
+input[type="search"]:hover { border-color: var(--border-hover) !important; }
 input[type="text"]:focus,
 input[type="url"]:focus,
-input[type="search"]:focus {
-  border-color: var(--accent) !important;
-  outline: none;
+input[type="search"]:focus { border-color: var(--accent) !important; outline: none; }
+input::placeholder { color: var(--text-tertiary); }
+
+/* ═══ Motion ═══
+   One curve, a few durations. Entrances explain where something came
+   from; nothing loops, nothing bounces, nothing animates layout. */
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp  { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes copiedPop { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes scaleIn  { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: none; } }
+
+/* The one moving moment: rows settling into the order you put them in */
+@keyframes settleIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.animate-fade-in-up  { animation: fadeInUp var(--dur-slow) var(--ease) both; }
+.animate-fade-in     { animation: fadeIn var(--dur-mid) var(--ease) both; }
+.animate-slide-up    { animation: slideUp var(--dur-mid) var(--ease) both; }
+.animate-slide-down  { animation: slideUp var(--dur-mid) var(--ease) both; }
+.animate-copied-pop  { animation: copiedPop var(--dur-fast) var(--ease) both; }
+.animate-scale-in    { animation: scaleIn var(--dur-mid) var(--ease) both; }
+.animate-settle      { animation: settleIn var(--dur-slow) var(--ease) both; }
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease);
+}
+.scroll-reveal.revealed { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .scroll-reveal { opacity: 1; transform: none; }
 }
 
-input::placeholder {
-  color: var(--text-tertiary);
-  opacity: 0.8;
-}
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
 
-/* ── Clean Animations (Purposeful entrances only, zero infinite float/glow) ── */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@keyframes slideDown {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes copiedPop {
-  0% { transform: scale(0.92); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
-}
-@keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.97); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-.animate-fade-in-up { animation: fadeInUp 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.animate-fade-in { animation: fadeIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.animate-slide-down { animation: slideDown 0.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.animate-copied-pop { animation: copiedPop 0.15s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.animate-scale-in { animation: scaleIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
-
-/* ── Scrollbar Hide Utility ── */
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-
-/* ── Semantic Clean Buttons ── */
+/* ═══ Buttons ═══ */
 .btn-primary {
   background: var(--text-primary);
   color: var(--surface-0);
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: var(--r-md);
   font-weight: 500;
-  transition: opacity 0.15s ease, transform 0.1s ease;
+  box-shadow: var(--highlight-top);
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
-.btn-primary:hover {
-  opacity: 0.92;
-}
-.btn-primary:active {
-  transform: scale(0.98);
-}
+.btn-primary:hover { opacity: 0.90; }
+.btn-primary:active { transform: scale(0.98); }
 
 .btn-accent {
   background: var(--accent);
   color: #ffffff;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: var(--r-md);
   font-weight: 500;
-  transition: opacity 0.15s ease, transform 0.1s ease;
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
-.btn-accent:hover {
-  opacity: 0.92;
-}
-.btn-accent:active {
-  transform: scale(0.98);
-}
+.btn-accent:hover { opacity: 0.90; }
+.btn-accent:active { transform: scale(0.98); }
 
 .btn-ghost {
   background: var(--surface-2);
   color: var(--text-secondary);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--r-md);
   font-weight: 500;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
-.btn-ghost:hover {
-  background: var(--surface-3);
-  border-color: var(--border-hover);
-  color: var(--text-primary);
-}
-.btn-ghost:active {
-  transform: scale(0.98);
-}
+.btn-ghost:hover { background: var(--surface-3); border-color: var(--border-hover); color: var(--text-primary); }
+.btn-ghost:active { transform: scale(0.98); }
 
 .btn-icon {
   background: transparent;
   color: var(--text-secondary);
   border: 1px solid transparent;
-  border-radius: 8px;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  border-radius: var(--r-sm);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
-.btn-icon:hover {
-  background: var(--surface-2);
-  color: var(--text-primary);
-}
+.btn-icon:hover { background: var(--surface-2); color: var(--text-primary); }
 
 .btn-icon-danger {
   background: transparent;
   color: var(--text-tertiary);
   border: 1px solid transparent;
-  border-radius: 8px;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  border-radius: var(--r-sm);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
-.btn-icon-danger:hover {
-  background: var(--danger-bg);
-  color: var(--danger);
-}
+.btn-icon-danger:hover { background: var(--danger-bg); color: var(--danger); }
 
 .btn-accent-ghost {
   background: var(--surface-2);
   color: var(--accent);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  border-radius: var(--r-md);
+  font-weight: 500;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),
+              transform var(--dur-fast) var(--ease);
 }
-.btn-accent-ghost:hover {
-  background: var(--surface-3);
-  border-color: var(--border-hover);
-}
-.btn-accent-ghost:active {
-  transform: scale(0.98);
-}
+.btn-accent-ghost:hover { background: var(--surface-3); border-color: var(--border-hover); }
+.btn-accent-ghost:active { transform: scale(0.98); }
 
-/* ── Typography & Display Headings ── */
-.font-display {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  letter-spacing: -0.02em;
+/* ═══ Type ═══
+   Hierarchy from size and colour, not weight. Negative tracking only
+   on large display text. */
+.font-display { font-weight: 500; letter-spacing: -0.01em; }
+
+.text-display {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
 }
 
 .font-mono-meta {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
 }
 
-/* ── Card Styles ── */
+/* ═══ Surfaces ═══ */
 .card-quiet {
   background: var(--surface-1);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--r-lg);
   box-shadow: var(--shadow-xs);
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
 }
-.card-quiet:hover {
-  border-color: var(--border-hover);
-}
+.card-quiet:hover { border-color: var(--border-hover); }
 
-/* ── Section Divider ── */
-.section-divider {
-  height: 1px;
-  background: var(--border);
-}
+.section-divider { height: 1px; background: var(--border); }
 
-/* ── Scroll reveal ── */
-.scroll-reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+/* ═══ Signature: the index-card tab ═══
+   A mono label on a ruled line, the way a drawer divider is labelled.
+   Used on the groups of links and nowhere else. */
+.tab-rule { display: flex; align-items: center; gap: 10px; }
+.tab-rule__label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
 }
-.scroll-reveal.revealed {
-  opacity: 1;
-  transform: translateY(0);
+.tab-rule__line { flex: 1; height: 1px; background: var(--border); }
+.tab-rule__count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--text-tertiary);
 }

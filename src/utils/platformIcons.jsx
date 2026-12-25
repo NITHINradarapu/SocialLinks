@@ -99,7 +99,7 @@ const platformColors = {
   leetcode: { bg: 'var(--surface-2)', text: '#f59e0b', border: 'var(--border)' },
   twitter: { bg: 'var(--surface-2)', text: 'var(--text-primary)', border: 'var(--border)' },
   x: { bg: 'var(--surface-2)', text: 'var(--text-primary)', border: 'var(--border)' },
-  portfolio: { bg: 'var(--surface-2)', text: 'var(--accent)', border: 'var(--border)' },
+  portfolio: { bg: 'var(--surface-2)', text: 'var(--text-secondary)', border: 'var(--border)' },
   youtube: { bg: 'var(--surface-2)', text: '#ef4444', border: 'var(--border)' },
   instagram: { bg: 'var(--surface-2)', text: '#ec4899', border: 'var(--border)' },
   discord: { bg: 'var(--surface-2)', text: '#6366f1', border: 'var(--border)' },

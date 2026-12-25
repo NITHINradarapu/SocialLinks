@@ -39,7 +39,7 @@ export default function About() {
   return (
     <div className="max-w-xl mx-auto py-8 px-4 animate-fade-in">
       <div
-        className="p-6 sm:p-7 rounded-2xl border card-quiet"
+        className="p-6 sm:p-7 rounded-[18px] border card-quiet"
         style={{
           background: "var(--surface-1)",
           borderColor: "var(--border)",
@@ -47,7 +47,7 @@ export default function About() {
       >
         <button
           onClick={() => navigate(-1)}
-          className="mb-6 flex items-center gap-1.5 text-[12px] font-medium text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors"
+          className="mb-6 flex items-center gap-1.5 text-[13px] font-medium text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors"
         >
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
             <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -69,28 +69,30 @@ export default function About() {
               className="w-full h-full rounded-full object-cover"
             />
           </div>
-          <h1 className="text-xl font-medium tracking-tight font-display" style={{ color: "var(--text-primary)" }}>
+          <h1 className="text-[22px] font-display" style={{ color: "var(--text-primary)" }}>
             Nithin Radarapu
           </h1>
-          <p className="text-[13px] text-[var(--text-secondary)]">
-            Developer & Creator
+          <p className="text-[14px] text-[var(--text-secondary)] mt-0.5">
+            Developer
           </p>
         </div>
 
         <div className="space-y-6">
           <section>
-            <h2 className="text-[11px] font-mono-meta font-medium uppercase tracking-wider mb-2" style={{ color: "var(--text-tertiary)" }}>
-              About
-            </h2>
-            <p className="text-[13.5px] text-[var(--text-secondary)] leading-relaxed">
+            <div className="tab-rule mb-3">
+              <h2 className="tab-rule__label">About</h2>
+              <span className="tab-rule__line" />
+            </div>
+            <p className="text-[14px] text-[var(--text-secondary)] leading-relaxed">
               I built LinkHub as a clean, fast, and serverless directory to curate and share all important links in one place without bloat or tracking.
             </p>
           </section>
 
           <section>
-            <h2 className="text-[11px] font-mono-meta font-medium uppercase tracking-wider mb-2" style={{ color: "var(--text-tertiary)" }}>
-              Contact
-            </h2>
+            <div className="tab-rule mb-3">
+              <h2 className="tab-rule__label">Contact</h2>
+              <span className="tab-rule__line" />
+            </div>
             <div className="flex flex-col gap-2">
               {contactLinks.map((contact) => (
                 <a
@@ -98,14 +100,14 @@ export default function About() {
                   href={contact.href}
                   target={contact.label !== 'Email' ? '_blank' : undefined}
                   rel={contact.label !== 'Email' ? 'noopener noreferrer' : undefined}
-                  className="flex items-center gap-3 p-3 rounded-xl border transition-colors hover:bg-[var(--surface-2)]"
+                  className="flex items-center gap-3 p-3 rounded-[12px] border transition-colors hover:bg-[var(--surface-2)]"
                   style={{
                     background: "var(--surface-2)",
                     borderColor: "var(--border)",
                   }}
                 >
                   <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center border shrink-0"
+                    className="w-8 h-8 rounded-[8px] flex items-center justify-center border shrink-0"
                     style={{
                       background: 'var(--surface-1)',
                       borderColor: 'var(--border)',
@@ -115,10 +117,10 @@ export default function About() {
                     {contact.icon}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-[10px] font-mono-meta text-[var(--text-tertiary)] uppercase tracking-wider">
+                    <div className="text-[12px] text-[var(--text-tertiary)]">
                       {contact.label}
                     </div>
-                    <div className="text-[13px] font-medium text-[var(--text-primary)] truncate font-mono-meta">
+                    <div className="text-[13px] font-medium text-[var(--text-primary)] truncate font-mono-meta mt-0.5">
                       {contact.value}
                     </div>
                   </div>

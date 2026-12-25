@@ -55,17 +55,17 @@ export default function AddLink({ onAdd, links = [] }) {
       <div className="w-full max-w-md">
         {/* Header */}
         <div className="mb-6">
-          <h1 className="text-xl font-medium font-display" style={{ color: 'var(--text-primary)' }}>
-            Add new link
+          <h1 className="text-[22px] font-display" style={{ color: 'var(--text-primary)' }}>
+            Add a link
           </h1>
-          <p className="text-[13px] mt-0.5" style={{ color: 'var(--text-secondary)' }}>
-            Add a profile or project to your directory
+          <p className="text-[14px] mt-1" style={{ color: 'var(--text-secondary)' }}>
+            A profile or a project, filed under a category of your choosing
           </p>
         </div>
 
         {/* Card */}
         <div
-          className="rounded-2xl p-5 sm:p-6 card-quiet"
+          className="rounded-[18px] p-5 sm:p-6 card-quiet"
           style={{
             background: 'var(--surface-1)',
             borderColor: 'var(--border)',
@@ -73,7 +73,7 @@ export default function AddLink({ onAdd, links = [] }) {
         >
           {/* Quick presets */}
           <div className="mb-5">
-            <p className="text-[11px] font-medium uppercase tracking-wider mb-2" style={{ color: 'var(--text-tertiary)' }}>
+            <p className="text-[12px] font-medium mb-2" style={{ color: 'var(--text-tertiary)' }}>
               Quick presets
             </p>
             <div className="flex flex-wrap gap-1.5">

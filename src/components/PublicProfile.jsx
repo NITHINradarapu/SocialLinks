@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { getProfileFromFirestore, getUidByUsername } from '../services/profileService';
 import { getLinksFromFirestore } from '../services/linkService';
 import { getPlatformIcon, getPlatformColor, getPlatformCategory, getSafeUrl } from '../utils/platformIcons';
-import { ACCENTS } from '../hooks/useTheme';
+import { applyAccent, DEFAULT_ACCENT } from '../hooks/useTheme';
 import NotFound from './NotFound';
 
 function PublicLinkCard({ link, index }) {
@@ -16,17 +16,17 @@ function PublicLinkCard({ link, index }) {
       target="_blank"
       rel="noopener noreferrer"
       className="group block w-full animate-fade-in"
-      style={{ animationDelay: `${index * 30}ms` }}
+      style={{ animationDelay: `${Math.min(index, 5) * 40}ms` }}
     >
       <div
-        className="flex items-center gap-3.5 p-3 sm:p-3.5 rounded-xl border transition-colors card-quiet"
+        className="flex items-center gap-3.5 h-14 px-3.5 rounded-[12px] border transition-colors card-quiet"
         style={{
           background: 'var(--surface-1)',
           borderColor: 'var(--border)',
         }}
       >
         <div
-          className="w-9 h-9 rounded-lg flex items-center justify-center border shrink-0"
+          className="w-9 h-9 rounded-[8px] flex items-center justify-center border shrink-0"
           style={{ 
             background: 'var(--surface-2)', 
             borderColor: 'var(--border)',
@@ -36,7 +36,7 @@ function PublicLinkCard({ link, index }) {
           {icon}
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-[13.5px] font-medium leading-tight truncate" style={{ color: 'var(--text-primary)' }}>
+          <p className="text-[14px] font-medium leading-tight truncate" style={{ color: 'var(--text-primary)' }}>
             {link.platform}
           </p>
         </div>
@@ -115,15 +115,10 @@ export default function PublicProfile() {
     const originalAccentBright = root.style.getPropertyValue('--accent-bright');
     
     const themeMode = profile.themeMode || 'dark';
-    const themeAccent = profile.themeAccent || 'indigo';
-    
-    const accent = ACCENTS[themeAccent] || ACCENTS.indigo;
-    
+    const themeAccent = profile.themeAccent || DEFAULT_ACCENT;
+
     root.setAttribute('data-theme', themeMode);
-    root.style.setProperty('--accent', accent.color);
-    root.style.setProperty('--accent-dim', accent.dim);
-    root.style.setProperty('--accent-glow', accent.glow);
-    root.style.setProperty('--accent-bright', accent.bright);
+    applyAccent(root, themeAccent, themeMode);
     
     return () => {
       root.setAttribute('data-theme', originalMode);
@@ -180,11 +175,11 @@ export default function PublicProfile() {
           >
             <img src={profile.avatar} alt={profile.name} className="w-full h-full rounded-full object-cover" />
           </div>
-          <h1 className="text-xl font-medium mb-1 font-display" style={{ color: 'var(--text-primary)' }}>
+          <h1 className="text-[22px] font-display mb-1" style={{ color: 'var(--text-primary)' }}>
             {profile.name}
           </h1>
           {profile.bio && (
-            <p className="text-[13px] max-w-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            <p className="text-[14px] max-w-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
               {profile.bio}
             </p>
           )}
@@ -195,11 +190,10 @@ export default function PublicProfile() {
           {categories.length > 0 ? (
             categories.map((category) => (
               <div key={category} className="animate-fade-in">
-                <div className="flex items-center gap-2 mb-2 px-1">
-                  <h2 className="text-[11px] font-mono-meta font-medium uppercase tracking-wider" style={{ color: 'var(--text-tertiary)' }}>
-                    {category}
-                  </h2>
-                  <div className="flex-1 h-px" style={{ background: 'var(--border)' }}></div>
+                <div className="tab-rule mb-3 px-1">
+                  <h2 className="tab-rule__label">{category}</h2>
+                  <span className="tab-rule__line" />
+                  <span className="tab-rule__count">{groupedLinks[category].length}</span>
                 </div>
                 <div className="flex flex-col gap-2">
                   {groupedLinks[category].map((link, i) => (
@@ -216,7 +210,7 @@ export default function PublicProfile() {
         </div>
 
         {/* Quiet Footer */}
-        <div className="mt-12 text-center text-[11px] font-mono-meta flex items-center justify-center gap-1.5" style={{ color: 'var(--text-tertiary)' }}>
+        <div className="mt-12 text-center text-[12px] font-mono-meta flex items-center justify-center gap-1.5" style={{ color: 'var(--text-tertiary)' }}>
           <span>LinkHub</span>
           <span>·</span>
           <a href="/" className="hover:underline" style={{ color: 'var(--text-secondary)' }}>
